@@ -1,26 +1,485 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  /* Custom colors matching the original Chakra theme */
+  /* Brand colors */
+  --color-brand-primary: #5d5959;
+  --color-brand-primary-100: #363434;
+  --color-brand-primary-200: #3d3d3d;
+  --color-brand-primary-300: #696464;
+  --color-brand-primary-400: rgba(105, 100, 100, 1);
+  --color-brand-primary-dark: rgba(61, 61, 61, 1);
+
+  /* Accent colors */
+  --color-sage-green: #a8bab2;
+  --color-light-brown: #c1948f;
+  --color-peach: #c8918c;
+  --color-peach-light: #e2bfb7;
+  --color-dark-red: #966a66;
+
+  /* UI colors */
+  --color-card-border: #d9d9d9;
+  --color-green: #a8bab2;
+  --color-green-100: rgba(168, 186, 178, 0.2);
+  --color-green-200: rgba(168, 186, 178, 0.8);
+  --color-disabled: #c1c1c1;
+  --color-disabled-text: rgba(255, 255, 255, 0.6);
+  --color-input: #a4a4a4;
+  --color-light-gray: rgba(164, 164, 164, 1);
+
+  /* Font family */
+  --font-bricolage: 'Bricolage Grotesque', sans-serif;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-family: 'Bricolage Grotesque' !important;
+  font-weight: 400;
+  font-style: normal;
+
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f2edeb;
+  color: #696463;
+}
+#root,
+#__next {
+  background-color: #ffffff;
+  color: #696463;
+  font-family: 'Bricolage Grotesque' !important;
+  font-weight: 400;
+  font-style: normal;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span {
+  font-family: 'Bricolage Grotesque' !important;
+}
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+a.phone-number-link {
+  color: unset;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  background-color: #f2edeb;
+  color: #696463;
+  font-family: 'Bricolage Grotesque';
+  font-weight: 400;
+  font-style: normal;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* for map popup */
+.mapboxgl-popup {
+  border-radius: 18px;
+}
+.mapboxgl-popup button.mapboxgl-popup-close-button {
+  font-size: 11px;
+  padding: 0;
+  right: 6px;
+  top: 6px;
+  border: 1px solid #757171;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  box-shadow: 0px 2.081px 4.163px rgba(110, 110, 110, 0.25);
+}
+.mapboxgl-popup .mapboxgl-popup-content {
+  border-radius: 19px;
+  padding: 0;
+}
+
+.mapboxgl-popup .mapboxgl-popup-content h2.chakra-heading {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 11.91px;
+  margin: 0px 0px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--chakra-line-clamp);
+  --chakra-line-clamp: 2;
+}
+
+.mapboxgl-popup .chakra-button {
+  width: 54.23px;
+  height: 17.47px;
+  border-radius: 14.46px;
+}
+
+.mapboxgl-popup .chakra-image {
+  height: 13.29px;
+  width: 13.29px;
+}
+
+.mapboxgl-popup .popupimage {
+  border-top-left-radius: 19px;
+  border-bottom-left-radius: 19px;
+}
+
+p.chakra-text + .css-w86p23 {
+  justify-content: flex-start;
+  align-items: center;
+  column-gap: 10px;
+}
+mapbox-search-box {
+  width: 100%;
+  height: 60px;
+}
+mapbox-search-box div {
+  height: 60px;
+}
+mapbox-search-box div input {
+  height: 60px !important;
+}
+.mapPopCard {
+  height: 250px !important;
+  display: block;
+}
+.image-left img {
+  height: 250px !important;
+}
+.mapboxgl-popup .chakra-button {
+  width: 100% !important;
+}
+.mapText {
+  font-size: 13px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--chakra-line-clamp);
+  --chakra-line-clamp: 1;
+  margin: 0px;
+}
+@media (width >= 769px) {
+  .mapboxgl-popup .mapboxgl-popup-content h2.chakra-heading {
+    font-size: 20px;
+    line-height: 26px;
+    margin: 0px 0px;
+    padding-top: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--chakra-line-clamp);
+    --chakra-line-clamp: 2;
+  }
+  .mapText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--chakra-line-clamp);
+    --chakra-line-clamp: 2;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  mapbox-search-box svg {
+    width: 22px;
+  }
+  .mapboxgl-popup .mapboxgl-popup-content p.chakra-text {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .mapboxgl-popup .chakra-button {
+    width: 106px;
+    height: 29px;
+    border-radius: 24px;
+  }
+
+  .mapboxgl-popup .chakra-image {
+    height: 29px;
+    width: 29px;
+  }
+  .mapboxgl-popup .popup-main-image {
+    height: 284px;
+    width: 202px;
+    object-fit: scale-down;
+    height: 100%;
+  }
+
+  .mapboxgl-popup button.mapboxgl-popup-close-button {
+    font-size: 20px;
+    padding: 0 5px;
+    right: 10px;
+    top: 10px;
+    width: 22px;
+    height: 22px;
+    line-height: 16px;
+  }
+
+  p.chakra-text + .css-w86p23 {
+    margin-top: 25px;
+  }
+
+  p.chakra-text + .css-w86p23 > .css-0 {
+    padding-right: 20px;
+  }
+
+  p.chakra-text + .css-w86p23 {
+    justify-content: space-between;
+    column-gap: 0;
+  }
+
+  .leaveComment > .chakra-button {
+    height: 80px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cccacaf2;
+}
+.spanPrimary {
+  color: #a8bab2;
+}
+.scrollIphone {
+  -webkit-overflow-scrolling: touch;
+}
+.fullHeight {
+  height: 100vh; /* fallback */
+  height: 100dvh; /* modern browsers */
+}
+@media only screen and (max-width: 992px) {
+  .chakra-modal__content-container {
+    padding: 0px 24px;
+  }
+}
+
+.logoSpinner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  animation: rotate 1.3s infinite linear;
+}
+.logoSpinnerMed {
+  animation: rotate 1.3s infinite linear;
+  transform: translateX(-50%);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+img[alt='logo letter 5'] {
+  padding-right: 20px;
+}
+
+img[alt='logo letter 8'] {
+  height: 60px;
+}
+
+@media (width <= 500px) {
+  img[alt='logo letter 8'] {
+    height: 40px;
+  }
+
+  img[alt='logo letter 5'] {
+    padding-right: 14px;
+  }
+
+  img[alt='logo letter 1'] {
+    padding-left: 14px;
+  }
+
+  mapbox-search-box {
+    width: 100%;
+    height: 34px;
+  }
+  mapbox-search-box div {
+    height: 34px;
+  }
+  mapbox-search-box div input {
+    height: 34px !important;
+  }
+  .mapboxgl-popup .custom-marker-right-heading {
+    margin: 0.1rem;
+  }
+  .mapboxgl-popup .custom-marker-right-text {
+    margin: 0.3rem;
+  }
+  .mapboxgl-popup .custom-marker-right-button {
+    margin-top: 30px;
+  }
+}
+[data-popper-placement='bottom-start'] {
+  min-width: 100% !important;
+}
+@media screen and (max-width: 800px) {
+  .mapPopCard {
+    height: 180px !important;
+  }
+  .image-left img {
+    height: 180px !important;
+  }
+
+  .mapboxgl-popup .popup-main-image {
+    max-width: 110px;
+    width: 100%;
+    object-fit: scale-down;
+    height: 100%;
+  }
+  .mapboxgl-popup button.mapboxgl-popup-close-button {
+    line-height: 0.8;
+  }
+  .mapboxgl-popup .chakra-button {
+    font-size: 10px;
+  }
+  .mapboxgl-popup .custom-marker-right-heading {
+    margin: 0.1rem;
+  }
+  .mapboxgl-popup .custom-marker-right-text {
+    margin: 0.3rem;
+  }
+  .mapboxgl-popup .custom-marker-right-button {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mapPopCard {
+    height: 130px !important;
+  }
+  .mapPopCard {
+    width: 250px !important;
+  }
+  .image-left img {
+    height: 130px !important;
+  }
+  mapbox-search-box svg {
+    width: 16px;
+  }
+  .mapboxgl-popup .popupimage {
+    width: 100px;
+    height: auto;
+  }
+  .mapboxgl-popup .popup-main-image {
+    max-width: 92px;
+    width: 100%;
+    object-fit: scale-down;
+    height: 100%;
+  }
+  .mapboxgl-popup button.mapboxgl-popup-close-button {
+    line-height: 8px;
+  }
+  .mapboxgl-popup .chakra-button {
+    font-size: 9px;
+  }
+  .mapboxgl-marker.mapboxgl-marker-anchor-center svg {
+    height: 36px;
+    width: 27px;
+  }
+  mapbox-search-box {
+    width: 100%;
+    height: 34px;
+  }
+  mapbox-search-box div {
+    height: 34px;
+  }
+  mapbox-search-box div input {
+    height: 34px !important;
+    font-size: 12px !important;
+    z-index: 99;
+  }
+  .mapboxgl-popup .custom-marker-right-heading {
+    margin: 0px;
+  }
+  .mapboxgl-popup .custom-marker-right-text {
+    margin: 0px;
+  }
+  .mapboxgl-popup .custom-marker-right-button {
+    margin-top: 8px;
+  }
+  .desktop-break {
+    display: none;
+  }
+  .selectImg {
+    width: 20px !important ;
+  }
+}
+.week-only-picker .react-datepicker__month-container {
+  width: 100%;
+}
+
+.week-only-picker .react-datepicker__week {
+  display: none;
+}
+
+.week-only-picker .react-datepicker__week:nth-child(2) {
+  display: flex; /* Show only the second (current) week */
+}
+
+.week-only-picker .react-datepicker__day--outside-month {
+  visibility: hidden; /* Hide days outside the selected week */
+}
+
+.selected-day {
+  background-color: orange !important;
+  color: white !important;
+  border-radius: 50%;
 }

@@ -1,0 +1,32 @@
+.navbarArrow {
+  position: absolute;
+  top: 50%;
+  left: 0px;
+  transform: translateY(-50%);
+  height: 24px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1.8s linear infinite;
+}
+
+.secondaryLogo {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+}
+@media (max-width: 768px) {
+  .navbarArrow {
+    left: 0px;
+    height: 18px;
+  }
+}

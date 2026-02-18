@@ -1,0 +1,19 @@
+.overlayCard {
+  position: absolute; /* Sticks the overlay to the viewport */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  background-color: #f2edebd1; /* Optional background */
+  box-shadow: 0px 4px 16px 0px rgba(110, 110, 110, 0.25); /* Drop shadow */
+  z-index: 10; /* Ensures it appears above other elements */
+  display: flex;
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+  padding: 16px 128px;
+}
+@media only screen and (max-width: 992px) {
+  .overlayCard {
+    padding: 16px 16px;
+  }
+}
